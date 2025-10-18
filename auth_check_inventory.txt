@@ -1,0 +1,9 @@
+// Script to add authentication check to Inventory page
+// This should be added to the beginning of Page_Load method in Pages/Inventory.aspx.cs
+
+// Check authentication first - redirect to login if not authenticated
+if (Session["IsAuthenticated"] == null || !(bool)Session["IsAuthenticated"])
+{
+    Response.Redirect("~/Login.aspx");
+    return;
+}

@@ -1,0 +1,211 @@
+<!-- EXAMPLE: How to Use Images in Your ASPX Pages -->
+
+<!-- ============================================ -->
+<!-- 1. IN ASPX MARKUP (HTML) -->
+<!-- ============================================ -->
+
+<!-- Simple Image Tag -->
+<img src="~/Assets/images/logo.svg" alt="SheEssentials Logo" width="40" height="40" />
+
+<!-- Using ASP.NET Image Control -->
+<asp:Image ID="imgLogo" runat="server" 
+           ImageUrl="~/Assets/images/logo.svg" 
+           AlternateText="Logo" 
+           Width="40px" 
+           Height="40px" />
+
+<!-- Product Placeholder -->
+<img src="~/Assets/images/product-placeholder.svg" 
+     alt="Product" 
+     class="img-fluid" 
+     style="max-width: 300px;" />
+
+<!-- Empty State Icon -->
+<img src="~/Assets/images/empty-state.svg" 
+     alt="No data" 
+     width="128" 
+     height="128" />
+
+<!-- ============================================ -->
+<!-- 2. IN CSS FILES -->
+<!-- ============================================ -->
+
+/* Background Image */
+.hero-section {
+    background-image: url('../images/hero-background.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Logo in CSS */
+.navbar-brand::before {
+    content: '';
+    background-image: url('../images/logo.svg');
+    width: 40px;
+    height: 40px;
+    display: inline-block;
+}
+
+/* Product Card Background */
+.product-card {
+    background-image: url('../images/product-placeholder.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+<!-- ============================================ -->
+<!-- 3. IN CODE-BEHIND (C#) -->
+<!-- ============================================ -->
+
+/*
+// Setting image URL from code-behind
+protected void Page_Load(object sender, EventArgs e)
+{
+    // Method 1: Using ResolveUrl
+    imgProduct.ImageUrl = ResolveUrl("~/Assets/images/product-placeholder.svg");
+    
+    // Method 2: Using VirtualPathUtility
+    string imageUrl = VirtualPathUtility.ToAbsolute("~/Assets/images/logo.svg");
+    imgLogo.ImageUrl = imageUrl;
+    
+    // Method 3: Direct path
+    imgLogo.ImageUrl = "~/Assets/images/logo.svg";
+}
+
+// Dynamic product images
+protected void LoadProductImage(string productId)
+{
+    // Check if product has custom image
+    string imagePath = $"~/Assets/images/products/{productId}.jpg";
+    
+    if (System.IO.File.Exists(Server.MapPath(imagePath)))
+    {
+        imgProduct.ImageUrl = imagePath;
+    }
+    else
+    {
+        // Use placeholder
+        imgProduct.ImageUrl = "~/Assets/images/product-placeholder.svg";
+    }
+}
+*/
+
+<!-- ============================================ -->
+<!-- 4. IN MASTER PAGE (Site.Master) -->
+<!-- ============================================ -->
+
+<!-- Update your Site.Master navbar logo: -->
+<a class="navbar-brand" runat="server" href="~/">
+    <img src="~/Assets/images/logo.svg" alt="SheEssentials" height="30" class="d-inline-block align-top" />
+    SheEssentials
+</a>
+
+<!-- ============================================ -->
+<!-- 5. IN JAVASCRIPT -->
+<!-- ============================================ -->
+
+<script type="text/javascript">
+    // Setting image dynamically with JavaScript
+    function setProductImage(imageUrl) {
+        const img = document.getElementById('productImg');
+        img.src = imageUrl || '/Assets/images/product-placeholder.svg';
+    }
+    
+    // Handle image load errors
+    function handleImageError(img) {
+        img.src = '/Assets/images/product-placeholder.svg';
+        img.alt = 'Image not available';
+    }
+</script>
+
+<!-- Image with error handling -->
+<img src="~/Assets/images/products/ABC123.jpg" 
+     alt="Product" 
+     onerror="handleImageError(this)" />
+
+<!-- ============================================ -->
+<!-- 6. COMMON USAGE PATTERNS -->
+<!-- ============================================ -->
+
+<!-- Login Page Background -->
+<div style="background-image: url('~/Assets/images/login-background.jpg'); 
+            background-size: cover; 
+            min-height: 100vh;">
+    <!-- Login content -->
+</div>
+
+<!-- Product Grid with Placeholders -->
+<asp:Repeater ID="rptProducts" runat="server">
+    <ItemTemplate>
+        <div class="product-item">
+            <img src='<%# GetProductImageUrl(Eval("ImagePath")) %>' 
+                 alt='<%# Eval("Name") %>' 
+                 class="product-image" />
+            <h5><%# Eval("Name") %></h5>
+        </div>
+    </ItemTemplate>
+</asp:Repeater>
+
+<!-- Code-behind helper method -->
+/*
+protected string GetProductImageUrl(object imagePath)
+{
+    if (imagePath == null || string.IsNullOrEmpty(imagePath.ToString()))
+    {
+        return ResolveUrl("~/Assets/images/product-placeholder.svg");
+    }
+    return ResolveUrl(imagePath.ToString());
+}
+*/
+
+<!-- ============================================ -->
+<!-- 7. RESPONSIVE IMAGES -->
+<!-- ============================================ -->
+
+<!-- Bootstrap responsive image -->
+<img src="~/Assets/images/product-placeholder.svg" 
+     class="img-fluid" 
+     alt="Product" />
+
+<!-- Responsive background -->
+<div class="hero" style="
+    background-image: url('~/Assets/images/hero-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 400px;">
+</div>
+
+<!-- ============================================ -->
+<!-- 8. IMAGE PATHS REFERENCE -->
+<!-- ============================================ -->
+
+/*
+Absolute Path (from web root):
+/Assets/images/logo.svg
+
+Relative Path (from current location):
+../../Assets/images/logo.svg (from Pages folder)
+../Assets/images/logo.svg (from root level)
+
+ASP.NET Tilde Path (recommended):
+~/Assets/images/logo.svg
+
+Physical Path (in code-behind):
+Server.MapPath("~/Assets/images/logo.svg")
+*/
+
+<!-- ============================================ -->
+<!-- TIPS -->
+<!-- ============================================ -->
+
+<!-- 
+1. Always use ~/Assets/images/ prefix for consistency
+2. Add alt text for accessibility
+3. Use appropriate image formats (SVG for icons, JPG for photos)
+4. Implement error handling with onerror attribute
+5. Consider lazy loading for better performance
+6. Optimize images before adding to project
+7. Use descriptive filenames (product-placeholder.svg not img1.png)
+-->
